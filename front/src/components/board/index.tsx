@@ -12,13 +12,11 @@ function Board({ bombPosition, size, width }: BoardProps) {
   const [chosenList, setChosenList] = useState<Position[]>([]);
 
   const isSame = (a: Position, b: Position) => a.x === b.x && a.y === b.y;
-  const isChosen = (curentPosition: Position) =>
-    chosenList.some((position) => isSame(curentPosition, position));
-  const isEndGame = () => {
-    isChosen(bombPosition);
-  };
+  const isChosen = (currentPosition: Position) =>
+    chosenList.some((position) => isSame(currentPosition, position));
+  const isEndGame = () => isChosen(bombPosition);
 
-  const onclick = (position: Position) => {
+  const handleClick = (position: Position) => {
     if (isChosen(position) || isEndGame()) return;
 
     setChosenList((prev) => [...prev, position]);
@@ -33,7 +31,7 @@ function Board({ bombPosition, size, width }: BoardProps) {
         Array.from({ length: size }, (_, x) => (
           <Square
             key={`${x}-${y}`}
-            onClick={() => onclick({ x, y })}
+            onClick={() => handleClick({ x, y })}
             isChosen={isChosen({ x, y })}
             isBomb={isSame({ x, y }, bombPosition)}
           />
