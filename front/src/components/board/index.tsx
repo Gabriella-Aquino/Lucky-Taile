@@ -24,7 +24,7 @@ function Board({ bombPosition, size, width }: BoardProps) {
 
   return (
     <div
-      className="grid gap-1 max-w-[520px]"
+      className="grid gap-1 max-w-[520px] w-[520px]"
       style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, width }}
     >
       {Array.from({ length: size }, (_, y) =>
