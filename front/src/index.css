@@ -1,2 +1,19 @@
 @import 'tailwindcss';
 
+@theme {
+  --animate-roll: roll 1s cubic-bezier(0.45, 0, 0.15, 1);
+
+  @keyframes roll {
+    0% {
+      rotate: 0deg;
+      scale: 1;
+    }
+    50% {
+      scale: 0.9;
+    }
+    100% {
+      rotate: 360deg;
+      scale: 1;
+    }
+  }
+}
