@@ -26,7 +26,7 @@ function NumberGenerator({ handleClick, number,disabled }: NumberGenerator) {
     <button
       type="button"
       onClick={() => setIsRolling(true)}
-      className="w-36 aspect-square"
+      className={cn(["w-36 aspect-square", disabled && "opacity-60"])}
       disabled={disabled || isRolling}
     >
       <img
